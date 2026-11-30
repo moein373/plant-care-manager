@@ -99,4 +99,15 @@ public class PlantControllerIT {
 
 		verify(plantView).plantAdded(plant);
 	}
+
+	@Test
+	public void testDeletePlant() {
+		Plant plantToDelete = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		plantRepository.save(plantToDelete);
+
+		plantController.deletePlant(plantToDelete);
+
+		verify(plantView).plantRemoved(plantToDelete);
+	}
 }
