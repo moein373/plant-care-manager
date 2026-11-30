@@ -90,4 +90,13 @@ public class PlantControllerIT {
 		assertEquals(7, retrievedPlant.getWateringIntervalDays());
 		assertEquals(LocalDate.of(2000, 1, 3), retrievedPlant.getLastWateredDate());
 	}
+
+	@Test
+	public void testNewPlant() {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		plantController.newPlant(plant);
+
+		verify(plantView).plantAdded(plant);
+	}
 }
