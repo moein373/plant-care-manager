@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.LocalDate;
 import java.util.Arrays;
 
+import javax.swing.JLabel;
+
 import org.assertj.swing.annotation.GUITest;
 import org.assertj.swing.core.matcher.JButtonMatcher;
 import org.assertj.swing.core.matcher.JLabelMatcher;
@@ -175,5 +177,23 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		GuiActionRunner.execute(() -> plantSwingView.showError("error message", plant));
 
 		window.label("errorMessageLabel").requireText("error message: " + plant);
+	}
+
+	@Test
+	@GUITest
+	public void testPlantAddedShouldAddThePlantToTheListAndResetTheErrorLabel() {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		JLabel errorLabel = window.label("errorMessageLabel").target();
+
+		GuiActionRunner.execute(() -> errorLabel.setText("previous error"));
+
+		GuiActionRunner.execute(() -> plantSwingView.plantAdded(plant));
+
+		String[] listContents = window.list("plantList").contents();
+
+		assertThat(listContents).containsExactly(plant.toString());
+
+		window.label("errorMessageLabel").requireText(" ");
 	}
 }
