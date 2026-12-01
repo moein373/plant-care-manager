@@ -15,6 +15,9 @@ import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import com.moein.plantcare.model.Plant;
 
@@ -176,6 +179,7 @@ public class PlantSwingView extends JFrame {
 		listPlantsModel = new DefaultListModel<>();
 		listPlants = new JList<>(listPlantsModel);
 		listPlants.setName("plantList");
+		listPlants.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
 		JScrollPane scrollPane = new JScrollPane(listPlants);
 
@@ -230,5 +234,12 @@ public class PlantSwingView extends JFrame {
 		txtLocation.addKeyListener(btnAddEnabler);
 		txtWateringInterval.addKeyListener(btnAddEnabler);
 		txtLastWateredDate.addKeyListener(btnAddEnabler);
+
+		listPlants.addListSelectionListener(new ListSelectionListener() {
+			@Override
+			public void valueChanged(ListSelectionEvent e) {
+				btnDeleteSelected.setEnabled(listPlants.getSelectedIndex() != -1);
+			}
+		});
 	}
 }
