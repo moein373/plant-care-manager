@@ -5,6 +5,7 @@ import org.assertj.swing.core.matcher.JButtonMatcher;
 import org.assertj.swing.core.matcher.JLabelMatcher;
 import org.assertj.swing.edt.GuiActionRunner;
 import org.assertj.swing.fixture.FrameFixture;
+import org.assertj.swing.fixture.JTextComponentFixture;
 import org.assertj.swing.junit.runner.GUITestRunner;
 import org.assertj.swing.junit.testcase.AssertJSwingJUnitTestCase;
 import org.junit.Test;
@@ -65,5 +66,64 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
 
 		window.button(JButtonMatcher.withText("Add")).requireEnabled();
+	}
+
+	@Test
+	@GUITest
+	public void testWhenAnyFieldIsBlankThenAddButtonShouldBeDisabled() {
+		JTextComponentFixture idTextBox = window.textBox("idTextBox");
+
+		JTextComponentFixture nameTextBox = window.textBox("nameTextBox");
+
+		JTextComponentFixture locationTextBox = window.textBox("locationTextBox");
+
+		JTextComponentFixture wateringIntervalTextBox = window.textBox("wateringIntervalTextBox");
+
+		JTextComponentFixture lastWateredDateTextBox = window.textBox("lastWateredDateTextBox");
+
+		idTextBox.enterText("P001");
+		nameTextBox.enterText("Monstera");
+		locationTextBox.enterText("Living Room");
+		wateringIntervalTextBox.enterText("7");
+		lastWateredDateTextBox.enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).requireEnabled();
+
+		idTextBox.setText("");
+		idTextBox.enterText(" ");
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+
+		idTextBox.setText("");
+		idTextBox.enterText("P001");
+
+		nameTextBox.setText("");
+		nameTextBox.enterText(" ");
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+
+		nameTextBox.setText("");
+		nameTextBox.enterText("Monstera");
+
+		locationTextBox.setText("");
+		locationTextBox.enterText(" ");
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+
+		locationTextBox.setText("");
+		locationTextBox.enterText("Living Room");
+
+		wateringIntervalTextBox.setText("");
+		wateringIntervalTextBox.enterText(" ");
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+
+		wateringIntervalTextBox.setText("");
+		wateringIntervalTextBox.enterText("7");
+
+		lastWateredDateTextBox.setText("");
+		lastWateredDateTextBox.enterText(" ");
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
 	}
 }
