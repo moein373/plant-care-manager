@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -209,5 +211,20 @@ public class PlantSwingView extends JFrame {
 		gbcLblErrorMessage.insets = new Insets(5, 5, 5, 5);
 
 		contentPane.add(lblErrorMessage, gbcLblErrorMessage);
+
+		KeyAdapter btnAddEnabler = new KeyAdapter() {
+			@Override
+			public void keyReleased(KeyEvent e) {
+				btnAdd.setEnabled(
+						!txtId.getText().isEmpty() && !txtName.getText().isEmpty() && !txtLocation.getText().isEmpty()
+								&& !txtWateringInterval.getText().isEmpty() && !txtLastWateredDate.getText().isEmpty());
+			}
+		};
+
+		txtId.addKeyListener(btnAddEnabler);
+		txtName.addKeyListener(btnAddEnabler);
+		txtLocation.addKeyListener(btnAddEnabler);
+		txtWateringInterval.addKeyListener(btnAddEnabler);
+		txtLastWateredDate.addKeyListener(btnAddEnabler);
 	}
 }
