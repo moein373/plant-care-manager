@@ -1,6 +1,7 @@
 package com.moein.plantcare.view.swing;
 
 import org.assertj.swing.annotation.GUITest;
+import org.assertj.swing.core.matcher.JButtonMatcher;
 import org.assertj.swing.core.matcher.JLabelMatcher;
 import org.assertj.swing.edt.GuiActionRunner;
 import org.assertj.swing.fixture.FrameFixture;
@@ -32,5 +33,25 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 	public void testControlsInitialStates() {
 		window.label(JLabelMatcher.withText("id"));
 		window.textBox("idTextBox").requireEnabled();
+
+		window.label(JLabelMatcher.withText("name"));
+		window.textBox("nameTextBox").requireEnabled();
+
+		window.label(JLabelMatcher.withText("location"));
+		window.textBox("locationTextBox").requireEnabled();
+
+		window.label(JLabelMatcher.withText("watering interval"));
+		window.textBox("wateringIntervalTextBox").requireEnabled();
+
+		window.label(JLabelMatcher.withText("last watered date"));
+		window.textBox("lastWateredDateTextBox").requireEnabled();
+
+		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+
+		window.list("plantList");
+
+		window.button(JButtonMatcher.withText("Delete Selected")).requireDisabled();
+
+		window.label("errorMessageLabel").requireText(" ");
 	}
 }
