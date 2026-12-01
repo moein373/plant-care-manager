@@ -36,6 +36,10 @@ public class PlantSwingView extends JFrame {
 
 	private JLabel lblErrorMessage;
 
+	DefaultListModel<Plant> getListPlantsModel() {
+		return listPlantsModel;
+	}
+
 	public PlantSwingView() {
 		setTitle("Plant Care Manager");
 		setBounds(100, 100, 600, 450);
