@@ -166,4 +166,14 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		assertThat(listContents).containsExactly(plant1.toString(), plant2.toString());
 	}
+
+	@Test
+	@GUITest
+	public void testShowErrorShouldShowTheMessageInTheErrorLabel() {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		GuiActionRunner.execute(() -> plantSwingView.showError("error message", plant));
+
+		window.label("errorMessageLabel").requireText("error message: " + plant);
+	}
 }
