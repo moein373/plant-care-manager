@@ -6,6 +6,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.List;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -18,8 +19,9 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
 import com.moein.plantcare.model.Plant;
+import com.moein.plantcare.view.PlantView;
 
-public class PlantSwingView extends JFrame {
+public class PlantSwingView extends JFrame implements PlantView {
 
 	private static final long serialVersionUID = 1L;
 
@@ -234,5 +236,21 @@ public class PlantSwingView extends JFrame {
 		txtLastWateredDate.addKeyListener(btnAddEnabler);
 
 		listPlants.addListSelectionListener(e -> btnDeleteSelected.setEnabled(listPlants.getSelectedIndex() != -1));
+	}
+
+	@Override
+	public void showAllPlants(List<Plant> plants) {
+	}
+
+	@Override
+	public void plantAdded(Plant plant) {
+	}
+
+	@Override
+	public void showError(String message, Plant plant) {
+	}
+
+	@Override
+	public void plantRemoved(Plant plant) {
 	}
 }
