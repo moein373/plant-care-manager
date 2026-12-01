@@ -54,4 +54,16 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.label("errorMessageLabel").requireText(" ");
 	}
+
+	@Test
+	@GUITest
+	public void testWhenAllFieldsAreNonEmptyThenAddButtonShouldBeEnabled() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).requireEnabled();
+	}
 }
