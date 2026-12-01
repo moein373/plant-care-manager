@@ -249,6 +249,7 @@ public class PlantSwingView extends JFrame implements PlantView {
 
 	@Override
 	public void showError(String message, Plant plant) {
+		lblErrorMessage.setText(message + ": " + plant);
 	}
 
 	@Override
