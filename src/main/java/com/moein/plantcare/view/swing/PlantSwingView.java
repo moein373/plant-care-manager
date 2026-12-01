@@ -1,22 +1,42 @@
 package com.moein.plantcare.view.swing;
 
+import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Insets;
 
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+
+import com.moein.plantcare.model.Plant;
 
 public class PlantSwingView extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
 	private JTextField txtId;
+	private JTextField txtName;
+	private JTextField txtLocation;
+	private JTextField txtWateringInterval;
+	private JTextField txtLastWateredDate;
+
+	private JButton btnAdd;
+	private JButton btnDeleteSelected;
+
+	private DefaultListModel<Plant> listPlantsModel;
+	private JList<Plant> listPlants;
+
+	private JLabel lblErrorMessage;
 
 	public PlantSwingView() {
 		setTitle("Plant Care Manager");
-		setBounds(100, 100, 450, 300);
+		setBounds(100, 100, 600, 450);
 
 		JPanel contentPane = new JPanel();
 		setContentPane(contentPane);
@@ -27,6 +47,8 @@ public class PlantSwingView extends JFrame {
 		GridBagConstraints gbcLblId = new GridBagConstraints();
 		gbcLblId.gridx = 0;
 		gbcLblId.gridy = 0;
+		gbcLblId.insets = new Insets(5, 5, 5, 5);
+		gbcLblId.anchor = GridBagConstraints.WEST;
 
 		contentPane.add(lblId, gbcLblId);
 
@@ -37,7 +59,155 @@ public class PlantSwingView extends JFrame {
 		GridBagConstraints gbcTxtId = new GridBagConstraints();
 		gbcTxtId.gridx = 1;
 		gbcTxtId.gridy = 0;
+		gbcTxtId.insets = new Insets(5, 5, 5, 5);
+		gbcTxtId.fill = GridBagConstraints.HORIZONTAL;
 
 		contentPane.add(txtId, gbcTxtId);
+
+		JLabel lblName = new JLabel("name");
+
+		GridBagConstraints gbcLblName = new GridBagConstraints();
+		gbcLblName.gridx = 0;
+		gbcLblName.gridy = 1;
+		gbcLblName.insets = new Insets(5, 5, 5, 5);
+		gbcLblName.anchor = GridBagConstraints.WEST;
+
+		contentPane.add(lblName, gbcLblName);
+
+		txtName = new JTextField();
+		txtName.setName("nameTextBox");
+		txtName.setColumns(10);
+
+		GridBagConstraints gbcTxtName = new GridBagConstraints();
+		gbcTxtName.gridx = 1;
+		gbcTxtName.gridy = 1;
+		gbcTxtName.insets = new Insets(5, 5, 5, 5);
+		gbcTxtName.fill = GridBagConstraints.HORIZONTAL;
+
+		contentPane.add(txtName, gbcTxtName);
+
+		JLabel lblLocation = new JLabel("location");
+
+		GridBagConstraints gbcLblLocation = new GridBagConstraints();
+		gbcLblLocation.gridx = 0;
+		gbcLblLocation.gridy = 2;
+		gbcLblLocation.insets = new Insets(5, 5, 5, 5);
+		gbcLblLocation.anchor = GridBagConstraints.WEST;
+
+		contentPane.add(lblLocation, gbcLblLocation);
+
+		txtLocation = new JTextField();
+		txtLocation.setName("locationTextBox");
+		txtLocation.setColumns(10);
+
+		GridBagConstraints gbcTxtLocation = new GridBagConstraints();
+		gbcTxtLocation.gridx = 1;
+		gbcTxtLocation.gridy = 2;
+		gbcTxtLocation.insets = new Insets(5, 5, 5, 5);
+		gbcTxtLocation.fill = GridBagConstraints.HORIZONTAL;
+
+		contentPane.add(txtLocation, gbcTxtLocation);
+
+		JLabel lblWateringInterval = new JLabel("watering interval");
+
+		GridBagConstraints gbcLblWateringInterval = new GridBagConstraints();
+
+		gbcLblWateringInterval.gridx = 0;
+		gbcLblWateringInterval.gridy = 3;
+		gbcLblWateringInterval.insets = new Insets(5, 5, 5, 5);
+		gbcLblWateringInterval.anchor = GridBagConstraints.WEST;
+
+		contentPane.add(lblWateringInterval, gbcLblWateringInterval);
+
+		txtWateringInterval = new JTextField();
+		txtWateringInterval.setName("wateringIntervalTextBox");
+		txtWateringInterval.setColumns(10);
+
+		GridBagConstraints gbcTxtWateringInterval = new GridBagConstraints();
+
+		gbcTxtWateringInterval.gridx = 1;
+		gbcTxtWateringInterval.gridy = 3;
+		gbcTxtWateringInterval.insets = new Insets(5, 5, 5, 5);
+		gbcTxtWateringInterval.fill = GridBagConstraints.HORIZONTAL;
+
+		contentPane.add(txtWateringInterval, gbcTxtWateringInterval);
+
+		JLabel lblLastWateredDate = new JLabel("last watered date");
+
+		GridBagConstraints gbcLblLastWateredDate = new GridBagConstraints();
+
+		gbcLblLastWateredDate.gridx = 0;
+		gbcLblLastWateredDate.gridy = 4;
+		gbcLblLastWateredDate.insets = new Insets(5, 5, 5, 5);
+		gbcLblLastWateredDate.anchor = GridBagConstraints.WEST;
+
+		contentPane.add(lblLastWateredDate, gbcLblLastWateredDate);
+
+		txtLastWateredDate = new JTextField();
+		txtLastWateredDate.setName("lastWateredDateTextBox");
+		txtLastWateredDate.setColumns(10);
+
+		GridBagConstraints gbcTxtLastWateredDate = new GridBagConstraints();
+
+		gbcTxtLastWateredDate.gridx = 1;
+		gbcTxtLastWateredDate.gridy = 4;
+		gbcTxtLastWateredDate.insets = new Insets(5, 5, 5, 5);
+		gbcTxtLastWateredDate.fill = GridBagConstraints.HORIZONTAL;
+
+		contentPane.add(txtLastWateredDate, gbcTxtLastWateredDate);
+
+		btnAdd = new JButton("Add");
+		btnAdd.setEnabled(false);
+
+		GridBagConstraints gbcBtnAdd = new GridBagConstraints();
+		gbcBtnAdd.gridx = 0;
+		gbcBtnAdd.gridy = 5;
+		gbcBtnAdd.gridwidth = 2;
+		gbcBtnAdd.insets = new Insets(5, 5, 5, 5);
+
+		contentPane.add(btnAdd, gbcBtnAdd);
+
+		listPlantsModel = new DefaultListModel<>();
+		listPlants = new JList<>(listPlantsModel);
+		listPlants.setName("plantList");
+
+		JScrollPane scrollPane = new JScrollPane(listPlants);
+
+		GridBagConstraints gbcScrollPane = new GridBagConstraints();
+
+		gbcScrollPane.gridx = 0;
+		gbcScrollPane.gridy = 6;
+		gbcScrollPane.gridwidth = 2;
+		gbcScrollPane.insets = new Insets(5, 5, 5, 5);
+		gbcScrollPane.fill = GridBagConstraints.BOTH;
+		gbcScrollPane.weightx = 1.0;
+		gbcScrollPane.weighty = 1.0;
+
+		contentPane.add(scrollPane, gbcScrollPane);
+
+		btnDeleteSelected = new JButton("Delete Selected");
+		btnDeleteSelected.setEnabled(false);
+
+		GridBagConstraints gbcBtnDeleteSelected = new GridBagConstraints();
+
+		gbcBtnDeleteSelected.gridx = 0;
+		gbcBtnDeleteSelected.gridy = 7;
+		gbcBtnDeleteSelected.gridwidth = 2;
+		gbcBtnDeleteSelected.insets = new Insets(5, 5, 5, 5);
+
+		contentPane.add(btnDeleteSelected, gbcBtnDeleteSelected);
+
+		lblErrorMessage = new JLabel(" ");
+		lblErrorMessage.setName("errorMessageLabel");
+		lblErrorMessage.setForeground(Color.RED);
+
+		GridBagConstraints gbcLblErrorMessage = new GridBagConstraints();
+
+		gbcLblErrorMessage.gridx = 0;
+		gbcLblErrorMessage.gridy = 8;
+		gbcLblErrorMessage.gridwidth = 2;
+		gbcLblErrorMessage.insets = new Insets(5, 5, 5, 5);
+
+		contentPane.add(lblErrorMessage, gbcLblErrorMessage);
 	}
 }
