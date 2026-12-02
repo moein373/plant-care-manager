@@ -6,6 +6,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.swing.DefaultListModel;
@@ -243,6 +244,10 @@ public class PlantSwingView extends JFrame implements PlantView {
 		txtLastWateredDate.addKeyListener(btnAddEnabler);
 
 		listPlants.addListSelectionListener(e -> btnDeleteSelected.setEnabled(listPlants.getSelectedIndex() != -1));
+
+		btnAdd.addActionListener(e -> plantController.newPlant(new Plant(txtId.getText(), txtName.getText(),
+				txtLocation.getText(), Integer.parseInt(txtWateringInterval.getText()),
+				LocalDate.parse(txtLastWateredDate.getText()))));
 	}
 
 	@Override
