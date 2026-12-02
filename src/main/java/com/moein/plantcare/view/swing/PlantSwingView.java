@@ -245,9 +245,19 @@ public class PlantSwingView extends JFrame implements PlantView {
 
 		listPlants.addListSelectionListener(e -> btnDeleteSelected.setEnabled(listPlants.getSelectedIndex() != -1));
 
-		btnAdd.addActionListener(e -> plantController.newPlant(new Plant(txtId.getText(), txtName.getText(),
-				txtLocation.getText(), Integer.parseInt(txtWateringInterval.getText()),
-				LocalDate.parse(txtLastWateredDate.getText()))));
+		btnAdd.addActionListener(e -> {
+			int wateringInterval;
+
+			try {
+				wateringInterval = Integer.parseInt(txtWateringInterval.getText());
+			} catch (NumberFormatException ex) {
+				lblErrorMessage.setText("Invalid watering interval");
+				return;
+			}
+
+			plantController.newPlant(new Plant(txtId.getText(), txtName.getText(), txtLocation.getText(),
+					wateringInterval, LocalDate.parse(txtLastWateredDate.getText())));
+		});
 
 		btnDeleteSelected.addActionListener(e -> plantController.deletePlant(listPlants.getSelectedValue()));
 	}
