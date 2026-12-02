@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.LocalDate;
 import java.util.Arrays;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
 
 import org.assertj.swing.annotation.GUITest;
@@ -193,6 +194,34 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		String[] listContents = window.list("plantList").contents();
 
 		assertThat(listContents).containsExactly(plant.toString());
+
+		window.label("errorMessageLabel").requireText(" ");
+	}
+
+	@Test
+	@GUITest
+	public void testPlantRemovedShouldRemoveThePlantFromTheListAndResetTheErrorLabel() {
+		Plant plant1 = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		Plant plant2 = new Plant("P002", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5));
+
+		JLabel errorLabel = window.label("errorMessageLabel").target();
+
+		GuiActionRunner.execute(() -> {
+			DefaultListModel<Plant> listPlantsModel = plantSwingView.getListPlantsModel();
+
+			listPlantsModel.addElement(plant1);
+			listPlantsModel.addElement(plant2);
+
+			errorLabel.setText("previous error");
+		});
+
+		GuiActionRunner.execute(() -> plantSwingView
+				.plantRemoved(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3))));
+
+		String[] listContents = window.list("plantList").contents();
+
+		assertThat(listContents).containsExactly(plant2.toString());
 
 		window.label("errorMessageLabel").requireText(" ");
 	}
