@@ -248,6 +248,8 @@ public class PlantSwingView extends JFrame implements PlantView {
 		btnAdd.addActionListener(e -> plantController.newPlant(new Plant(txtId.getText(), txtName.getText(),
 				txtLocation.getText(), Integer.parseInt(txtWateringInterval.getText()),
 				LocalDate.parse(txtLastWateredDate.getText()))));
+
+		btnDeleteSelected.addActionListener(e -> plantController.deletePlant(listPlants.getSelectedValue()));
 	}
 
 	@Override
