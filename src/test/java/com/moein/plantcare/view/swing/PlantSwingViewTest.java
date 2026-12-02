@@ -1,6 +1,7 @@
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.verify;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -19,7 +20,12 @@ import org.assertj.swing.junit.runner.GUITestRunner;
 import org.assertj.swing.junit.testcase.AssertJSwingJUnitTestCase;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
+import com.moein.plantcare.controller.PlantController;
 import com.moein.plantcare.model.Plant;
 
 @RunWith(GUITestRunner.class)
@@ -29,15 +35,31 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	private PlantSwingView plantSwingView;
 
+	@Mock
+	private PlantController plantController;
+
+	@Captor
+	private ArgumentCaptor<Plant> plantCaptor;
+
+	private AutoCloseable closeable;
+
 	@Override
 	protected void onSetUp() {
+		closeable = MockitoAnnotations.openMocks(this);
+
 		GuiActionRunner.execute(() -> {
 			plantSwingView = new PlantSwingView();
+			plantSwingView.setPlantController(plantController);
 			return plantSwingView;
 		});
 
 		window = new FrameFixture(robot(), plantSwingView);
 		window.show();
+	}
+
+	@Override
+	protected void onTearDown() throws Exception {
+		closeable.close();
 	}
 
 	@Test
@@ -224,5 +246,27 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		assertThat(listContents).containsExactly(plant2.toString());
 
 		window.label("errorMessageLabel").requireText(" ");
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldDelegateToPlantControllerNewPlant() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		verify(plantController).newPlant(plantCaptor.capture());
+
+		Plant capturedPlant = plantCaptor.getValue();
+
+		assertThat(capturedPlant.getId()).isEqualTo("P001");
+		assertThat(capturedPlant.getName()).isEqualTo("Monstera");
+		assertThat(capturedPlant.getLocation()).isEqualTo("Living Room");
+		assertThat(capturedPlant.getWateringIntervalDays()).isEqualTo(7);
+		assertThat(capturedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
 	}
 }
