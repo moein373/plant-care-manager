@@ -18,6 +18,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
+import com.moein.plantcare.controller.PlantController;
 import com.moein.plantcare.model.Plant;
 import com.moein.plantcare.view.PlantView;
 
@@ -38,6 +39,12 @@ public class PlantSwingView extends JFrame implements PlantView {
 	private JList<Plant> listPlants;
 
 	private JLabel lblErrorMessage;
+
+	private PlantController plantController;
+
+	public void setPlantController(PlantController plantController) {
+		this.plantController = plantController;
+	}
 
 	DefaultListModel<Plant> getListPlantsModel() {
 		return listPlantsModel;
