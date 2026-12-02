@@ -269,4 +269,27 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		assertThat(capturedPlant.getWateringIntervalDays()).isEqualTo(7);
 		assertThat(capturedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
 	}
+
+	@Test
+	@GUITest
+	public void testDeleteButtonShouldDelegateToPlantControllerDeletePlant() {
+		Plant plant1 = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		Plant plant2 = new Plant("P002", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5));
+
+		GuiActionRunner.execute(() -> {
+			DefaultListModel<Plant> listPlantsModel = plantSwingView.getListPlantsModel();
+
+			listPlantsModel.addElement(plant1);
+			listPlantsModel.addElement(plant2);
+		});
+
+		window.list("plantList").selectItem(1);
+
+		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		verify(plantController).deletePlant(plantCaptor.capture());
+
+		assertThat(plantCaptor.getValue()).isSameAs(plant2);
+	}
 }
