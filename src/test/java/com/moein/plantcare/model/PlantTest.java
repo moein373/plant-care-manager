@@ -1,7 +1,9 @@
 package com.moein.plantcare.model;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -149,5 +151,51 @@ public class PlantTest {
 
 		assertThrows(IllegalArgumentException.class,
 				() -> new Plant("P001", "Monstera", "Living Room", 7, tomorrow, FIXED_CLOCK));
+	}
+
+	@Test
+	public void testPlantEqualsSameInstance() {
+		assertTrue(plant.equals(plant));
+	}
+
+	@Test
+	public void testPlantsWithSameValuesAreEqual() {
+		Plant anotherPlant = new Plant("P001", "Monstera", "Living Room", 7, VALID_DATE);
+
+		assertTrue(plant.equals(anotherPlant));
+		assertTrue(anotherPlant.equals(plant));
+	}
+
+	@Test
+	public void testPlantsWithSameIdAndDifferentValuesAreEqual() {
+		Plant anotherPlant = new Plant("P001", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 4));
+
+		assertTrue(plant.equals(anotherPlant));
+		assertTrue(anotherPlant.equals(plant));
+	}
+
+	@Test
+	public void testPlantsWithDifferentIdsAreNotEqual() {
+		Plant anotherPlant = new Plant("P002", "Monstera", "Living Room", 7, VALID_DATE);
+
+		assertFalse(plant.equals(anotherPlant));
+	}
+
+	@Test
+	public void testPlantDoesNotEqualNull() {
+		assertFalse(plant.equals(null));
+	}
+
+	@Test
+	public void testPlantDoesNotEqualDifferentType() {
+		assertFalse(plant.equals("P001"));
+	}
+
+	@Test
+	public void testPlantHashCodeIsBasedOnId() {
+		Plant anotherPlant = new Plant("P001", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 4));
+
+		assertEquals("P001".hashCode(), plant.hashCode());
+		assertEquals(plant.hashCode(), anotherPlant.hashCode());
 	}
 }
