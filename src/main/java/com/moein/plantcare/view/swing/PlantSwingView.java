@@ -265,8 +265,17 @@ public class PlantSwingView extends JFrame implements PlantView {
 				return;
 			}
 
-			plantController.newPlant(new Plant(txtId.getText(), txtName.getText(), txtLocation.getText(),
-					wateringInterval, lastWateredDate));
+			Plant plant;
+
+			try {
+				plant = new Plant(txtId.getText(), txtName.getText(), txtLocation.getText(), wateringInterval,
+						lastWateredDate);
+			} catch (IllegalArgumentException ex) {
+				lblErrorMessage.setText(ex.getMessage());
+				return;
+			}
+
+			plantController.newPlant(plant);
 		});
 
 		btnDeleteSelected.addActionListener(e -> plantController.deletePlant(listPlants.getSelectedValue()));
