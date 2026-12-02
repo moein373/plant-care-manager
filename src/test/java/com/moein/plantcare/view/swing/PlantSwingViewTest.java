@@ -311,4 +311,22 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		assertThat(window.list("plantList").contents()).isEmpty();
 	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldShowErrorWhenLastWateredDateIsInvalid() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText("invalid-date");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		window.label("errorMessageLabel").requireText("Invalid last watered date");
+
+		verifyNoInteractions(plantController);
+
+		assertThat(window.list("plantList").contents()).isEmpty();
+	}
 }
