@@ -1,6 +1,7 @@
 package com.moein.plantcare.controller;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.same;
 import static org.mockito.Mockito.verify;
 
 import java.time.LocalDate;
@@ -97,7 +98,7 @@ public class PlantControllerIT {
 
 		plantController.newPlant(plant);
 
-		verify(plantView).plantAdded(plant);
+		verify(plantView).plantAdded(same(plant));
 	}
 
 	@Test
@@ -108,6 +109,6 @@ public class PlantControllerIT {
 
 		plantController.deletePlant(plantToDelete);
 
-		verify(plantView).plantRemoved(plantToDelete);
+		verify(plantView).plantRemoved(same(plantToDelete));
 	}
 }
