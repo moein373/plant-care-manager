@@ -329,4 +329,60 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		assertThat(window.list("plantList").contents()).isEmpty();
 	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldShowErrorWhenWateringIntervalIsZero() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("0");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		window.label("errorMessageLabel").requireText("Watering interval must be positive");
+
+		verifyNoInteractions(plantController);
+
+		assertThat(window.list("plantList").contents()).isEmpty();
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldShowErrorWhenWateringIntervalIsNegative() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("-7");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		window.label("errorMessageLabel").requireText("Watering interval must be positive");
+
+		verifyNoInteractions(plantController);
+
+		assertThat(window.list("plantList").contents()).isEmpty();
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldShowErrorWhenLastWateredDateIsInTheFuture() {
+		LocalDate futureDate = LocalDate.now().plusDays(2);
+
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText(futureDate.toString());
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		window.label("errorMessageLabel").requireText("Last watered date must not be in the future");
+
+		verifyNoInteractions(plantController);
+
+		assertThat(window.list("plantList").contents()).isEmpty();
+	}
 }
