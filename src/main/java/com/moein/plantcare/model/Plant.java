@@ -88,4 +88,9 @@ public class Plant {
 	public int hashCode() {
 		return id.hashCode();
 	}
+
+	@Override
+	public String toString() {
+		return id + " - " + name + " - " + location + " - " + wateringIntervalDays + " days - " + lastWateredDate;
+	}
 }
