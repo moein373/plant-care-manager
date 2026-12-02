@@ -2,6 +2,7 @@ package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -291,5 +292,23 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		verify(plantController).deletePlant(plantCaptor.capture());
 
 		assertThat(plantCaptor.getValue()).isSameAs(plant2);
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldShowErrorWhenWateringIntervalIsNotANumber() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("abc");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		window.label("errorMessageLabel").requireText("Invalid watering interval");
+
+		verifyNoInteractions(plantController);
+
+		assertThat(window.list("plantList").contents()).isEmpty();
 	}
 }
