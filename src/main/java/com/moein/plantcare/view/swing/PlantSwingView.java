@@ -7,6 +7,7 @@ import java.awt.Insets;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import javax.swing.DefaultListModel;
@@ -255,8 +256,17 @@ public class PlantSwingView extends JFrame implements PlantView {
 				return;
 			}
 
+			LocalDate lastWateredDate;
+
+			try {
+				lastWateredDate = LocalDate.parse(txtLastWateredDate.getText());
+			} catch (DateTimeParseException ex) {
+				lblErrorMessage.setText("Invalid last watered date");
+				return;
+			}
+
 			plantController.newPlant(new Plant(txtId.getText(), txtName.getText(), txtLocation.getText(),
-					wateringInterval, LocalDate.parse(txtLastWateredDate.getText())));
+					wateringInterval, lastWateredDate));
 		});
 
 		btnDeleteSelected.addActionListener(e -> plantController.deletePlant(listPlants.getSelectedValue()));
