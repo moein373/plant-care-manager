@@ -198,4 +198,16 @@ public class PlantTest {
 		assertEquals("P001".hashCode(), plant.hashCode());
 		assertEquals(plant.hashCode(), anotherPlant.hashCode());
 	}
+
+	@Test
+	public void testPlantToStringContainsAllPlantDetails() {
+		assertEquals("P001 - Monstera - Living Room - 7 days - 2000-01-03", plant.toString());
+	}
+
+	@Test
+	public void testPlantToStringWithDifferentValues() {
+		Plant anotherPlant = new Plant("P002", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5));
+
+		assertEquals("P002 - Cactus - Bedroom - 14 days - 2000-01-05", anotherPlant.toString());
+	}
 }
