@@ -131,4 +131,17 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 
 		window.label("errorMessageLabel").requireText("Already existing plant with id P001: " + existingPlant);
 	}
+
+	@Test
+	@GUITest
+	public void testDeleteButtonSuccess() {
+		GuiActionRunner.execute(() -> plantController
+				.newPlant(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3))));
+
+		window.list("plantList").selectItem(0);
+
+		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		assertThat(window.list("plantList").contents()).isEmpty();
+	}
 }
