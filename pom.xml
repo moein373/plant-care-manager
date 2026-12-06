@@ -133,6 +133,7 @@
 
 					</execution>
 				</executions>
+
 			</plugin>
 
 		</plugins>
@@ -203,6 +204,7 @@
 										</rule>
 									</rules>
 								</configuration>
+
 							</execution>
 
 						</executions>
@@ -232,6 +234,8 @@
 									com.moein.plantcare.repository.mongo.PlantMongoRepository</param>
 								<param>
 									com.moein.plantcare.controller.PlantController</param>
+								<param>
+									com.moein.plantcare.view.swing.PlantSwingView*</param>
 							</targetClasses>
 
 							<targetTests>
@@ -240,7 +244,18 @@
 									com.moein.plantcare.repository.mongo.PlantMongoRepositoryTest</param>
 								<param>
 									com.moein.plantcare.controller.PlantControllerTest</param>
+								<param>
+									com.moein.plantcare.view.swing.PlantSwingViewTest</param>
 							</targetTests>
+
+							<jvmArgs>
+								<jvmArg>
+									--add-opens=java.base/java.util=ALL-UNNAMED</jvmArg>
+							</jvmArgs>
+
+							<features>
+								<feature>-MACOS_FOCUS</feature>
+							</features>
 
 							<mutators>
 								<mutator>DEFAULTS</mutator>
