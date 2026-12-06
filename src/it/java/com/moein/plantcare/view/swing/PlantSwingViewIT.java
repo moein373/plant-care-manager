@@ -7,6 +7,7 @@ import java.net.InetSocketAddress;
 import java.time.LocalDate;
 
 import org.assertj.swing.annotation.GUITest;
+import org.assertj.swing.core.matcher.JButtonMatcher;
 import org.assertj.swing.edt.GuiActionRunner;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.junit.runner.GUITestRunner;
@@ -94,5 +95,20 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 		GuiActionRunner.execute(() -> plantController.allPlants());
 
 		assertThat(window.list("plantList").contents()).containsExactly(plant1.toString(), plant2.toString());
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonSuccess() {
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		assertThat(window.list("plantList").contents())
+				.containsExactly(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3)).toString());
 	}
 }
