@@ -1,8 +1,10 @@
 package com.moein.plantcare.controller;
 
 import static java.util.Arrays.asList;
+import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.ignoreStubs;
 import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.same;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
@@ -53,7 +55,7 @@ public class PlantControllerTest {
 
 		plantController.allPlants();
 
-		verify(plantView).showAllPlants(plants);
+		verify(plantView).showAllPlants(same(plants));
 	}
 
 	@Test
@@ -66,8 +68,8 @@ public class PlantControllerTest {
 
 		InOrder inOrder = inOrder(plantRepository, plantView);
 
-		inOrder.verify(plantRepository).save(plant);
-		inOrder.verify(plantView).plantAdded(plant);
+		inOrder.verify(plantRepository).save(same(plant));
+		inOrder.verify(plantView).plantAdded(same(plant));
 	}
 
 	@Test
@@ -80,7 +82,7 @@ public class PlantControllerTest {
 
 		plantController.newPlant(plantToAdd);
 
-		verify(plantView).showError("Already existing plant with id P001", existingPlant);
+		verify(plantView).showError(eq("Already existing plant with id P001"), same(existingPlant));
 
 		verifyNoMoreInteractions(ignoreStubs(plantRepository));
 	}
@@ -96,7 +98,7 @@ public class PlantControllerTest {
 		InOrder inOrder = inOrder(plantRepository, plantView);
 
 		inOrder.verify(plantRepository).delete("P001");
-		inOrder.verify(plantView).plantRemoved(plantToDelete);
+		inOrder.verify(plantView).plantRemoved(same(plantToDelete));
 	}
 
 	@Test
@@ -107,7 +109,7 @@ public class PlantControllerTest {
 
 		plantController.deletePlant(plant);
 
-		verify(plantView).showError("No existing plant with id P001", plant);
+		verify(plantView).showError(eq("No existing plant with id P001"), same(plant));
 
 		verifyNoMoreInteractions(ignoreStubs(plantRepository));
 	}

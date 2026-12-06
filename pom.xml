@@ -14,6 +14,7 @@
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
 		<testcontainers.version>1.21.4</testcontainers.version>
+		<jacoco.unit.argLine></jacoco.unit.argLine>
 	</properties>
 
 	<dependencies>
@@ -59,6 +60,13 @@
 			<scope>test</scope>
 		</dependency>
 
+		<dependency>
+			<groupId>org.assertj</groupId>
+			<artifactId>assertj-swing-junit</artifactId>
+			<version>3.17.1</version>
+			<scope>test</scope>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -68,18 +76,22 @@
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>build-helper-maven-plugin</artifactId>
 				<version>3.6.1</version>
+
 				<executions>
 					<execution>
 						<id>add-test-source</id>
 						<phase>generate-test-sources</phase>
+
 						<goals>
 							<goal>add-test-source</goal>
 						</goals>
+
 						<configuration>
 							<sources>
 								<source>src/it/java</source>
 							</sources>
 						</configuration>
+
 					</execution>
 				</executions>
 			</plugin>
@@ -88,7 +100,11 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.5.4</version>
+
 				<configuration>
+					<argLine>@{jacoco.unit.argLine}
+						--add-opens=java.base/java.util=ALL-UNNAMED</argLine>
+
 					<includes>
 						<include>**/*Test.java</include>
 					</includes>
@@ -99,18 +115,22 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<version>3.5.4</version>
+
 				<executions>
 					<execution>
 						<id>default-it</id>
+
 						<goals>
 							<goal>integration-test</goal>
 							<goal>verify</goal>
 						</goals>
+
 						<configuration>
 							<includes>
 								<include>**/*IT.java</include>
 							</includes>
 						</configuration>
+
 					</execution>
 				</executions>
 			</plugin>
@@ -135,9 +155,11 @@
 
 							<execution>
 								<id>jacoco-prepare-agent</id>
+
 								<goals>
 									<goal>prepare-agent</goal>
 								</goals>
+
 								<configuration>
 									<propertyName>jacoco.unit.argLine</propertyName>
 								</configuration>
@@ -145,6 +167,7 @@
 
 							<execution>
 								<id>jacoco-report</id>
+
 								<goals>
 									<goal>report</goal>
 								</goals>
@@ -152,13 +175,16 @@
 
 							<execution>
 								<id>jacoco-check</id>
+
 								<goals>
 									<goal>check</goal>
 								</goals>
+
 								<configuration>
 									<rules>
 										<rule>
 											<element>CLASS</element>
+
 											<limits>
 
 												<limit>
@@ -180,14 +206,6 @@
 							</execution>
 
 						</executions>
-					</plugin>
-
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-surefire-plugin</artifactId>
-						<configuration>
-							<argLine>${jacoco.unit.argLine}</argLine>
-						</configuration>
 					</plugin>
 
 				</plugins>
@@ -236,6 +254,7 @@
 							<execution>
 								<id>pitest-mutation-coverage</id>
 								<phase>verify</phase>
+
 								<goals>
 									<goal>mutationCoverage</goal>
 								</goals>

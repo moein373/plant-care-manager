@@ -12,6 +12,7 @@ public class Plant {
 	private final LocalDate lastWateredDate;
 
 	public Plant(String id, String name, String location, int wateringIntervalDays, LocalDate lastWateredDate) {
+
 		this(id, name, location, wateringIntervalDays, lastWateredDate, Clock.systemDefaultZone());
 	}
 
@@ -66,5 +67,30 @@ public class Plant {
 
 	public LocalDate getLastWateredDate() {
 		return lastWateredDate;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+
+		if (!(obj instanceof Plant)) {
+			return false;
+		}
+
+		Plant other = (Plant) obj;
+
+		return id.equals(other.id);
+	}
+
+	@Override
+	public int hashCode() {
+		return id.hashCode();
+	}
+
+	@Override
+	public String toString() {
+		return id + " - " + name + " - " + location + " - " + wateringIntervalDays + " days - " + lastWateredDate;
 	}
 }
