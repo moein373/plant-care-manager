@@ -144,4 +144,20 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 
 		assertThat(window.list("plantList").contents()).isEmpty();
 	}
+
+	@Test
+	@GUITest
+	public void testDeleteButtonError() {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		GuiActionRunner.execute(() -> plantSwingView.getListPlantsModel().addElement(plant));
+
+		window.list("plantList").selectItem(0);
+
+		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		assertThat(window.list("plantList").contents()).containsExactly(plant.toString());
+
+		window.label("errorMessageLabel").requireText("No existing plant with id P001: " + plant);
+	}
 }
