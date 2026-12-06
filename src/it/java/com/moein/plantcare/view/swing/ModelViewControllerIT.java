@@ -83,4 +83,17 @@ public class ModelViewControllerIT extends AssertJSwingJUnitTestCase {
 		assertThat(retrievedPlant.getWateringIntervalDays()).isEqualTo(7);
 		assertThat(retrievedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
 	}
+
+	@Test
+	public void testDeletePlant() {
+		plantRepository.save(new Plant("P099", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5)));
+
+		GuiActionRunner.execute(() -> plantController.allPlants());
+
+		window.list("plantList").selectItem(0);
+
+		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		assertThat(plantRepository.findById("P099")).isNull();
+	}
 }
