@@ -95,6 +95,7 @@
 						<configuration>
 							<sources>
 								<source>src/it/java</source>
+								<source>src/e2e/java</source>
 							</sources>
 						</configuration>
 
@@ -135,6 +136,35 @@
 							<includes>
 								<include>**/*IT.java</include>
 							</includes>
+						</configuration>
+
+					</execution>
+
+					<execution>
+						<id>e2e-tests</id>
+
+						<goals>
+							<goal>integration-test</goal>
+							<goal>verify</goal>
+						</goals>
+
+						<configuration>
+							<excludes>
+								<exclude>**/*IT.java</exclude>
+							</excludes>
+
+							<includes>
+								<include>**/*E2E.java</include>
+							</includes>
+
+							<reportsDirectory>
+								${project.build.directory}/failsafe-e2e-reports
+							</reportsDirectory>
+
+							<summaryFile>
+								${project.build.directory}/failsafe-e2e-reports/failsafe-summary.xml
+							</summaryFile>
+
 						</configuration>
 
 					</execution>
