@@ -157,6 +157,16 @@
 						<artifactId>jacoco-maven-plugin</artifactId>
 						<version>0.8.16</version>
 
+						<configuration>
+							<excludes>
+								<!-- Application entry point, tested through E2E
+								tests.
+									See Bettini, pp. 200-201 and 517-518. -->
+								<exclude>**/PlantSwingApp.class</exclude>
+								<exclude>**/PlantSwingApp$*.class</exclude>
+							</excludes>
+						</configuration>
+
 						<executions>
 
 							<execution>
@@ -207,6 +217,7 @@
 												</limit>
 
 											</limits>
+
 										</rule>
 									</rules>
 								</configuration>
