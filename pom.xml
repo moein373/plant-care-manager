@@ -67,6 +67,12 @@
 			<scope>test</scope>
 		</dependency>
 
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
+			<version>4.6.1</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -171,6 +177,7 @@
 								<goals>
 									<goal>report</goal>
 								</goals>
+
 							</execution>
 
 							<execution>
@@ -203,6 +210,7 @@
 										</rule>
 									</rules>
 								</configuration>
+
 							</execution>
 
 						</executions>
@@ -258,6 +266,7 @@
 								<goals>
 									<goal>mutationCoverage</goal>
 								</goals>
+
 							</execution>
 						</executions>
 
