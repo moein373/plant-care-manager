@@ -67,6 +67,12 @@
 			<scope>test</scope>
 		</dependency>
 
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
+			<version>4.6.1</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -89,6 +95,7 @@
 						<configuration>
 							<sources>
 								<source>src/it/java</source>
+								<source>src/e2e/java</source>
 							</sources>
 						</configuration>
 
@@ -132,6 +139,35 @@
 						</configuration>
 
 					</execution>
+
+					<execution>
+						<id>e2e-tests</id>
+
+						<goals>
+							<goal>integration-test</goal>
+							<goal>verify</goal>
+						</goals>
+
+						<configuration>
+							<excludes>
+								<exclude>**/*IT.java</exclude>
+							</excludes>
+
+							<includes>
+								<include>**/*E2E.java</include>
+							</includes>
+
+							<reportsDirectory>
+								${project.build.directory}/failsafe-e2e-reports
+							</reportsDirectory>
+
+							<summaryFile>
+								${project.build.directory}/failsafe-e2e-reports/failsafe-summary.xml
+							</summaryFile>
+
+						</configuration>
+
+					</execution>
 				</executions>
 			</plugin>
 
@@ -150,6 +186,16 @@
 						<groupId>org.jacoco</groupId>
 						<artifactId>jacoco-maven-plugin</artifactId>
 						<version>0.8.16</version>
+
+						<configuration>
+							<excludes>
+								<!-- Application entry point, tested through E2E
+								tests.
+									See Bettini, pp. 200-201 and 517-518. -->
+								<exclude>**/PlantSwingApp.class</exclude>
+								<exclude>**/PlantSwingApp$*.class</exclude>
+							</excludes>
+						</configuration>
 
 						<executions>
 
@@ -171,6 +217,7 @@
 								<goals>
 									<goal>report</goal>
 								</goals>
+
 							</execution>
 
 							<execution>
@@ -200,9 +247,11 @@
 												</limit>
 
 											</limits>
+
 										</rule>
 									</rules>
 								</configuration>
+
 							</execution>
 
 						</executions>
@@ -258,6 +307,7 @@
 								<goals>
 									<goal>mutationCoverage</goal>
 								</goals>
+
 							</execution>
 						</executions>
 
