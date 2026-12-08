@@ -1,3 +1,4 @@
+
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -83,11 +84,11 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).requireDisabled();
 
-		window.list("plantList");
+		assertThat(window.list("plantList").contents()).isEmpty();
 
 		window.button(JButtonMatcher.withText("Delete Selected")).requireDisabled();
 
-		window.label("errorMessageLabel").requireText(" ");
+		assertThat(window.label("errorMessageLabel").text()).isEqualTo(" ");
 	}
 
 	@Test
@@ -99,7 +100,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		window.textBox("wateringIntervalTextBox").enterText("7");
 		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
 
-		window.button(JButtonMatcher.withText("Add")).requireEnabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isTrue();
 	}
 
 	@Test
@@ -121,12 +122,12 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		wateringIntervalTextBox.enterText("7");
 		lastWateredDateTextBox.enterText("2000-01-03");
 
-		window.button(JButtonMatcher.withText("Add")).requireEnabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isTrue();
 
 		idTextBox.setText("");
 		idTextBox.enterText(" ");
 
-		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isFalse();
 
 		idTextBox.setText("");
 		idTextBox.enterText("P001");
@@ -134,7 +135,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		nameTextBox.setText("");
 		nameTextBox.enterText(" ");
 
-		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isFalse();
 
 		nameTextBox.setText("");
 		nameTextBox.enterText("Monstera");
@@ -142,7 +143,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		locationTextBox.setText("");
 		locationTextBox.enterText(" ");
 
-		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isFalse();
 
 		locationTextBox.setText("");
 		locationTextBox.enterText("Living Room");
@@ -150,7 +151,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		wateringIntervalTextBox.setText("");
 		wateringIntervalTextBox.enterText(" ");
 
-		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isFalse();
 
 		wateringIntervalTextBox.setText("");
 		wateringIntervalTextBox.enterText("7");
@@ -158,7 +159,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		lastWateredDateTextBox.setText("");
 		lastWateredDateTextBox.enterText(" ");
 
-		window.button(JButtonMatcher.withText("Add")).requireDisabled();
+		assertThat(window.button(JButtonMatcher.withText("Add")).isEnabled()).isFalse();
 	}
 
 	@Test
@@ -172,11 +173,11 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		JButtonFixture deleteButton = window.button(JButtonMatcher.withText("Delete Selected"));
 
-		deleteButton.requireEnabled();
+		assertThat(deleteButton.isEnabled()).isTrue();
 
 		window.list("plantList").clearSelection();
 
-		deleteButton.requireDisabled();
+		assertThat(deleteButton.isEnabled()).isFalse();
 	}
 
 	@Test
@@ -200,7 +201,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		GuiActionRunner.execute(() -> plantSwingView.showError("error message", plant));
 
-		window.label("errorMessageLabel").requireText("error message: " + plant);
+		assertThat(window.label("errorMessageLabel").text()).isEqualTo("error message: " + plant);
 	}
 
 	@Test
