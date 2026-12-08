@@ -15,6 +15,23 @@
 		<maven.compiler.target>17</maven.compiler.target>
 		<testcontainers.version>1.21.4</testcontainers.version>
 		<jacoco.unit.argLine></jacoco.unit.argLine>
+
+		<sonar.organization>moein373</sonar.organization>
+		<sonar.projectKey>moein373_plant-care-manager</sonar.projectKey>
+		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+		<sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+
+		<sonar.tests>src/test/java,src/it/java,src/e2e/java</sonar.tests>
+
+		<sonar.coverage.jacoco.xmlReportPaths>
+			${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+
+		<!-- Application entry point, tested through E2E tests.
+			See Bettini, pp. 517-518. -->
+		<sonar.coverage.exclusions>**/PlantSwingApp.java</sonar.coverage.exclusions>
+
+		<sonar.junit.reportPaths>
+			${project.build.directory}/surefire-reports,${project.build.directory}/failsafe-reports,${project.build.directory}/failsafe-e2e-reports</sonar.junit.reportPaths>
 	</properties>
 
 	<dependencies>
