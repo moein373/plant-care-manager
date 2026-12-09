@@ -53,6 +53,53 @@ end-to-end tests are executed separately by Maven Failsafe.
 The end-to-end tests launch the application through its main method
 using AssertJ Swing without directly accessing its internal classes.
 
+## Application packaging and execution
+
+The executable JAR is created by the Maven Assembly Plugin during
+the package phase.
+
+To build the application:
+
+    mvn clean package
+
+The generated executable JAR is located in the target directory:
+
+    target/plant-care-manager-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+
+It contains the application classes and runtime dependencies.
+Test dependencies are not included.
+
+The application can be executed independently of Eclipse and Maven.
+To display the available command-line options:
+
+    java -jar target/plant-care-manager-0.0.1-SNAPSHOT-jar-with-dependencies.jar --help
+
+A running MongoDB instance is required to use the application.
+For local execution, MongoDB can be started using Docker:
+
+    docker run -d --name plantcare-mongo -p 127.0.0.1:27018:27017 mongo:4.4.3
+
+The application can then be started with the following command:
+
+    java -jar target/plant-care-manager-0.0.1-SNAPSHOT-jar-with-dependencies.jar --mongo-host localhost --mongo-port 27018 --db-name plantcare --db-collection plant
+
+The database connection can be configured through these options:
+
+| Option | Default value |
+| --- | --- |
+| --mongo-host | localhost |
+| --mongo-port | 27017 |
+| --db-name | plantcare |
+| --db-collection | plant |
+
+After closing the application, the MongoDB container can be stopped:
+
+    docker stop plantcare-mongo
+
+The Maven Exec Plugin checks that the generated JAR can be executed
+during the verify phase. The help option is used so that the graphical
+interface does not remain open during the automated build.
+
 ## Coverage
 
 Code coverage is measured using JaCoCo, with a required line and branch
