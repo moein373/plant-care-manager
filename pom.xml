@@ -140,6 +140,10 @@
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<version>3.5.4</version>
 
+				<configuration>
+					<argLine>--add-opens=java.base/java.util=ALL-UNNAMED</argLine>
+				</configuration>
+
 				<executions>
 					<execution>
 						<id>default-it</id>
