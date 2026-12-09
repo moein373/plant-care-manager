@@ -188,6 +188,68 @@
 				</executions>
 			</plugin>
 
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>3.7.1</version>
+
+				<executions>
+					<execution>
+						<id>create-executable-jar</id>
+						<phase>package</phase>
+
+						<goals>
+							<goal>single</goal>
+						</goals>
+
+						<configuration>
+							<descriptorRefs>
+								<descriptorRef>jar-with-dependencies</descriptorRef>
+							</descriptorRefs>
+
+							<archive>
+								<manifest>
+									<mainClass>
+										com.moein.plantcare.app.swing.PlantSwingApp</mainClass>
+								</manifest>
+							</archive>
+						</configuration>
+
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.5.0</version>
+
+				<executions>
+					<execution>
+						<id>run-jar-with-dependencies</id>
+						<phase>verify</phase>
+
+						<goals>
+							<goal>exec</goal>
+						</goals>
+
+						<configuration>
+							<executable>java</executable>
+
+							<arguments>
+								<argument>-jar</argument>
+								<argument>
+									${project.build.directory}/${project.artifactId}-${project.version}-jar-with-dependencies.jar</argument>
+								<argument>--help</argument>
+							</arguments>
+
+							<timeout>30000</timeout>
+						</configuration>
+
+					</execution>
+				</executions>
+			</plugin>
+
 		</plugins>
 	</build>
 
