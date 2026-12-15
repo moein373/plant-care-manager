@@ -284,7 +284,7 @@ public class PlantSwingView extends JFrame implements PlantView {
 
 	@Override
 	public void showAllPlants(List<Plant> plants) {
-		plants.stream().forEach(listPlantsModel::addElement);
+		SwingUtilities.invokeLater(() -> plants.stream().forEach(listPlantsModel::addElement));
 	}
 
 	@Override
