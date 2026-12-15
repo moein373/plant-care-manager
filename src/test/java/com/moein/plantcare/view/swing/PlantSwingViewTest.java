@@ -198,7 +198,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 	public void testShowErrorShouldShowTheMessageInTheErrorLabel() {
 		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
 
-		GuiActionRunner.execute(() -> plantSwingView.showError("error message", plant));
+		plantSwingView.showError("error message", plant);
 
 		assertThat(window.label("errorMessageLabel").text()).isEqualTo("error message: " + plant);
 	}
