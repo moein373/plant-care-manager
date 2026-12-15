@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 
 import com.moein.plantcare.controller.PlantController;
 import com.moein.plantcare.model.Plant;
@@ -288,8 +289,10 @@ public class PlantSwingView extends JFrame implements PlantView {
 
 	@Override
 	public void plantAdded(Plant plant) {
-		listPlantsModel.addElement(plant);
-		resetErrorLabel();
+		SwingUtilities.invokeLater(() -> {
+			listPlantsModel.addElement(plant);
+			resetErrorLabel();
+		});
 	}
 
 	@Override
