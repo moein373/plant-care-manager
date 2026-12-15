@@ -1,4 +1,3 @@
-
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -213,7 +212,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		GuiActionRunner.execute(() -> errorLabel.setText("previous error"));
 
-		GuiActionRunner.execute(() -> plantSwingView.plantAdded(plant));
+		plantSwingView.plantAdded(plant);
 
 		String[] listContents = window.list("plantList").contents();
 
