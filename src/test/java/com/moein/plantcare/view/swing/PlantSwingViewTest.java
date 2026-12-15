@@ -186,7 +186,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		Plant plant2 = new Plant("P002", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5));
 
-		GuiActionRunner.execute(() -> plantSwingView.showAllPlants(Arrays.asList(plant1, plant2)));
+		plantSwingView.showAllPlants(Arrays.asList(plant1, plant2));
 
 		String[] listContents = window.list("plantList").contents();
 
