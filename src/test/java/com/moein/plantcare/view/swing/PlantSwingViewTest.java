@@ -1,14 +1,20 @@
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
 
 import org.assertj.swing.annotation.GUITest;
 import org.assertj.swing.core.matcher.JButtonMatcher;
@@ -31,6 +37,8 @@ import com.moein.plantcare.model.Plant;
 
 @RunWith(GUITestRunner.class)
 public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
+
+	private static final int TIMEOUT = 5000;
 
 	private FrameFixture window;
 
@@ -259,7 +267,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
-		verify(plantController).newPlant(plantCaptor.capture());
+		verify(plantController, timeout(TIMEOUT)).newPlant(plantCaptor.capture());
 
 		Plant capturedPlant = plantCaptor.getValue();
 
@@ -268,6 +276,27 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		assertThat(capturedPlant.getLocation()).isEqualTo("Living Room");
 		assertThat(capturedPlant.getWateringIntervalDays()).isEqualTo(7);
 		assertThat(capturedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
+	}
+
+	@Test
+	@GUITest
+	public void testAddButtonShouldDelegateToPlantControllerOutsideEDT() throws Exception {
+		CompletableFuture<Boolean> executedOnEdt = new CompletableFuture<>();
+
+		doAnswer(invocation -> {
+			executedOnEdt.complete(SwingUtilities.isEventDispatchThread());
+			return null;
+		}).when(plantController).newPlant(any(Plant.class));
+
+		window.textBox("idTextBox").enterText("P001");
+		window.textBox("nameTextBox").enterText("Monstera");
+		window.textBox("locationTextBox").enterText("Living Room");
+		window.textBox("wateringIntervalTextBox").enterText("7");
+		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
+
+		window.button(JButtonMatcher.withText("Add")).click();
+
+		assertThat(executedOnEdt.get(TIMEOUT, TimeUnit.MILLISECONDS)).isFalse();
 	}
 
 	@Test
