@@ -302,8 +302,10 @@ public class PlantSwingView extends JFrame implements PlantView {
 
 	@Override
 	public void plantRemoved(Plant plant) {
-		listPlantsModel.removeElement(plant);
-		resetErrorLabel();
+		SwingUtilities.invokeLater(() -> {
+			listPlantsModel.removeElement(plant);
+			resetErrorLabel();
+		});
 	}
 
 	private void resetErrorLabel() {
