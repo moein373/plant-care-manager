@@ -239,8 +239,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 			errorLabel.setText("previous error");
 		});
 
-		GuiActionRunner.execute(() -> plantSwingView
-				.plantRemoved(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3))));
+		plantSwingView.plantRemoved(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3)));
 
 		String[] listContents = window.list("plantList").contents();
 
