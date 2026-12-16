@@ -1,9 +1,10 @@
-
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import java.time.LocalDate;
+import java.util.concurrent.TimeUnit;
 
 import org.assertj.swing.core.matcher.JButtonMatcher;
 import org.assertj.swing.edt.GuiActionRunner;
@@ -23,6 +24,8 @@ import com.moein.plantcare.repository.mongo.PlantMongoRepository;
 
 @RunWith(GUITestRunner.class)
 public class ModelViewControllerIT extends AssertJSwingJUnitTestCase {
+
+	private static final long TIMEOUT = 5000;
 
 	private static final String DB_NAME = "plantcare-test";
 	private static final String COLLECTION_NAME = "plant";
@@ -74,14 +77,16 @@ public class ModelViewControllerIT extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
-		Plant retrievedPlant = plantRepository.findById("P001");
+		await().atMost(TIMEOUT, TimeUnit.MILLISECONDS).untilAsserted(() -> {
+			Plant retrievedPlant = plantRepository.findById("P001");
 
-		assertThat(retrievedPlant).isNotNull();
-		assertThat(retrievedPlant.getId()).isEqualTo("P001");
-		assertThat(retrievedPlant.getName()).isEqualTo("Monstera");
-		assertThat(retrievedPlant.getLocation()).isEqualTo("Living Room");
-		assertThat(retrievedPlant.getWateringIntervalDays()).isEqualTo(7);
-		assertThat(retrievedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
+			assertThat(retrievedPlant).isNotNull();
+			assertThat(retrievedPlant.getId()).isEqualTo("P001");
+			assertThat(retrievedPlant.getName()).isEqualTo("Monstera");
+			assertThat(retrievedPlant.getLocation()).isEqualTo("Living Room");
+			assertThat(retrievedPlant.getWateringIntervalDays()).isEqualTo(7);
+			assertThat(retrievedPlant.getLastWateredDate()).isEqualTo(LocalDate.of(2000, 1, 3));
+		});
 	}
 
 	@Test
