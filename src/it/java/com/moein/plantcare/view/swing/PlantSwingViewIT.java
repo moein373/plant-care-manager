@@ -3,9 +3,11 @@ package com.moein.plantcare.view.swing;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.swing.timing.Pause.pause;
 import static org.assertj.swing.timing.Timeout.timeout;
+import static org.awaitility.Awaitility.await;
 
 import java.net.InetSocketAddress;
 import java.time.LocalDate;
+import java.util.concurrent.TimeUnit;
 
 import org.assertj.swing.annotation.GUITest;
 import org.assertj.swing.core.matcher.JButtonMatcher;
@@ -112,8 +114,9 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
-		assertThat(window.list("plantList").contents())
-				.containsExactly(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3)).toString());
+		await().atMost(TIMEOUT, TimeUnit.MILLISECONDS)
+				.untilAsserted(() -> assertThat(window.list("plantList").contents()).containsExactly(
+						new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3)).toString()));
 	}
 
 	@Test
