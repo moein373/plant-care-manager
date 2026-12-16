@@ -170,6 +170,13 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
 
+		pause(new Condition("Error label to contain text") {
+			@Override
+			public boolean test() {
+				return !window.label("errorMessageLabel").text().trim().isEmpty();
+			}
+		}, timeout(TIMEOUT));
+
 		assertThat(window.list("plantList").contents()).containsExactly(plant.toString());
 
 		window.label("errorMessageLabel").requireText("No existing plant with id P001: " + plant);
