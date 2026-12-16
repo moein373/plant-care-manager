@@ -317,9 +317,30 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
 
-		verify(plantController).deletePlant(plantCaptor.capture());
+		verify(plantController, timeout(TIMEOUT)).deletePlant(plantCaptor.capture());
 
 		assertThat(plantCaptor.getValue()).isSameAs(plant2);
+	}
+
+	@Test
+	@GUITest
+	public void testDeleteButtonShouldDelegateToPlantControllerOutsideEDT() throws Exception {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		CompletableFuture<Boolean> executedOnEdt = new CompletableFuture<>();
+
+		doAnswer(invocation -> {
+			executedOnEdt.complete(SwingUtilities.isEventDispatchThread());
+			return null;
+		}).when(plantController).deletePlant(any(Plant.class));
+
+		GuiActionRunner.execute(() -> plantSwingView.getListPlantsModel().addElement(plant));
+
+		window.list("plantList").selectItem(0);
+
+		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		assertThat(executedOnEdt.get(TIMEOUT, TimeUnit.MILLISECONDS)).isFalse();
 	}
 
 	@Test
