@@ -279,7 +279,10 @@ public class PlantSwingView extends JFrame implements PlantView {
 			new Thread(() -> plantController.newPlant(plant)).start();
 		});
 
-		btnDeleteSelected.addActionListener(e -> plantController.deletePlant(listPlants.getSelectedValue()));
+		btnDeleteSelected.addActionListener(e -> {
+			Plant plant = listPlants.getSelectedValue();
+			new Thread(() -> plantController.deletePlant(plant)).start();
+		});
 	}
 
 	@Override
