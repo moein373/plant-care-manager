@@ -1,7 +1,8 @@
-
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.swing.timing.Pause.pause;
+import static org.assertj.swing.timing.Timeout.timeout;
 
 import java.net.InetSocketAddress;
 import java.time.LocalDate;
@@ -12,6 +13,7 @@ import org.assertj.swing.edt.GuiActionRunner;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.junit.runner.GUITestRunner;
 import org.assertj.swing.junit.testcase.AssertJSwingJUnitTestCase;
+import org.assertj.swing.timing.Condition;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -28,6 +30,8 @@ import de.bwaldvogel.mongo.backend.memory.MemoryBackend;
 
 @RunWith(GUITestRunner.class)
 public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
+
+	private static final long TIMEOUT = 5000;
 
 	private static final String DB_NAME = "plantcare-test";
 	private static final String COLLECTION_NAME = "plant";
@@ -126,6 +130,13 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
 
 		window.button(JButtonMatcher.withText("Add")).click();
+
+		pause(new Condition("Error label to contain text") {
+			@Override
+			public boolean test() {
+				return !window.label("errorMessageLabel").text().trim().isEmpty();
+			}
+		}, timeout(TIMEOUT));
 
 		assertThat(window.list("plantList").contents()).isEmpty();
 
