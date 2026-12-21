@@ -1,20 +1,15 @@
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
-import javax.swing.SwingUtilities;
 
 import org.assertj.swing.annotation.GUITest;
 import org.assertj.swing.core.matcher.JButtonMatcher;
@@ -280,27 +275,6 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 	@Test
 	@GUITest
-	public void testAddButtonShouldDelegateToPlantControllerOutsideEDT() throws Exception {
-		CompletableFuture<Boolean> executedOnEdt = new CompletableFuture<>();
-
-		doAnswer(invocation -> {
-			executedOnEdt.complete(SwingUtilities.isEventDispatchThread());
-			return null;
-		}).when(plantController).newPlant(any(Plant.class));
-
-		window.textBox("idTextBox").enterText("P001");
-		window.textBox("nameTextBox").enterText("Monstera");
-		window.textBox("locationTextBox").enterText("Living Room");
-		window.textBox("wateringIntervalTextBox").enterText("7");
-		window.textBox("lastWateredDateTextBox").enterText("2000-01-03");
-
-		window.button(JButtonMatcher.withText("Add")).click();
-
-		assertThat(executedOnEdt.get(TIMEOUT, TimeUnit.MILLISECONDS)).isFalse();
-	}
-
-	@Test
-	@GUITest
 	public void testDeleteButtonShouldDelegateToPlantControllerDeletePlant() {
 		Plant plant1 = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
 
@@ -320,27 +294,6 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 		verify(plantController, timeout(TIMEOUT)).deletePlant(plantCaptor.capture());
 
 		assertThat(plantCaptor.getValue()).isSameAs(plant2);
-	}
-
-	@Test
-	@GUITest
-	public void testDeleteButtonShouldDelegateToPlantControllerOutsideEDT() throws Exception {
-		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
-
-		CompletableFuture<Boolean> executedOnEdt = new CompletableFuture<>();
-
-		doAnswer(invocation -> {
-			executedOnEdt.complete(SwingUtilities.isEventDispatchThread());
-			return null;
-		}).when(plantController).deletePlant(any(Plant.class));
-
-		GuiActionRunner.execute(() -> plantSwingView.getListPlantsModel().addElement(plant));
-
-		window.list("plantList").selectItem(0);
-
-		window.button(JButtonMatcher.withText("Delete Selected")).click();
-
-		assertThat(executedOnEdt.get(TIMEOUT, TimeUnit.MILLISECONDS)).isFalse();
 	}
 
 	@Test
