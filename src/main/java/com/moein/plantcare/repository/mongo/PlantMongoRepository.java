@@ -10,6 +10,8 @@ import org.bson.Document;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.IndexOptions;
+import com.mongodb.client.model.Indexes;
 import com.moein.plantcare.model.Plant;
 import com.moein.plantcare.repository.PlantRepository;
 
@@ -20,6 +22,8 @@ public class PlantMongoRepository implements PlantRepository {
 	public PlantMongoRepository(MongoClient client, String databaseName, String collectionName) {
 
 		plantCollection = client.getDatabase(databaseName).getCollection(collectionName);
+
+		plantCollection.createIndex(Indexes.ascending("id"), new IndexOptions().unique(true));
 	}
 
 	@Override
