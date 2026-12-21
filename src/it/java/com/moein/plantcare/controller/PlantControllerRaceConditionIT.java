@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.bson.Document;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.ClassRule;
@@ -19,7 +20,10 @@ import org.testcontainers.containers.MongoDBContainer;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.IndexOptions;
+import com.mongodb.client.model.Indexes;
 import com.moein.plantcare.model.Plant;
 import com.moein.plantcare.repository.PlantRepository;
 import com.moein.plantcare.repository.mongo.PlantMongoRepository;
@@ -51,6 +55,10 @@ public class PlantControllerRaceConditionIT {
 		MongoDatabase database = client.getDatabase(DB_NAME);
 
 		database.drop();
+
+		MongoCollection<Document> plantCollection = database.getCollection(COLLECTION_NAME);
+
+		plantCollection.createIndex(Indexes.ascending("id"), new IndexOptions().unique(true));
 
 		plantRepository = new PlantMongoRepository(client, DB_NAME, COLLECTION_NAME);
 	}
