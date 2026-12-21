@@ -99,6 +99,7 @@ public class ModelViewControllerIT extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
 
-		assertThat(plantRepository.findById("P099")).isNull();
+		await().atMost(TIMEOUT, TimeUnit.MILLISECONDS)
+				.untilAsserted(() -> assertThat(plantRepository.findById("P099")).isNull());
 	}
 }
