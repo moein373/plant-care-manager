@@ -30,7 +30,7 @@ public class PlantController {
 		plantView.plantAdded(plant);
 	}
 
-	public void deletePlant(Plant plant) {
+	public synchronized void deletePlant(Plant plant) {
 		if (plantRepository.findById(plant.getId()) == null) {
 			plantView.showError("No existing plant with id " + plant.getId(), plant);
 			return;
