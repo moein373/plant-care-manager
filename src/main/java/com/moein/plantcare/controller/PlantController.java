@@ -1,6 +1,7 @@
 package com.moein.plantcare.controller;
 
 import com.moein.plantcare.model.Plant;
+import com.moein.plantcare.repository.DuplicatePlantIdException;
 import com.moein.plantcare.repository.PlantRepository;
 import com.moein.plantcare.view.PlantView;
 
@@ -26,7 +27,13 @@ public class PlantController {
 			return;
 		}
 
-		plantRepository.save(plant);
+		try {
+			plantRepository.save(plant);
+		} catch (DuplicatePlantIdException e) {
+			plantView.showError("Already existing plant with id " + plant.getId(), plant);
+			return;
+		}
+
 		plantView.plantAdded(plant);
 	}
 
