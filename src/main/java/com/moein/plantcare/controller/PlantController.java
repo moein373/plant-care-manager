@@ -18,7 +18,7 @@ public class PlantController {
 		plantView.showAllPlants(plantRepository.findAll());
 	}
 
-	public void newPlant(Plant plant) {
+	public synchronized void newPlant(Plant plant) {
 		Plant existingPlant = plantRepository.findById(plant.getId());
 
 		if (existingPlant != null) {
