@@ -7,12 +7,14 @@ import java.util.stream.StreamSupport;
 
 import org.bson.Document;
 
+import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.Indexes;
 import com.moein.plantcare.model.Plant;
+import com.moein.plantcare.repository.DuplicatePlantIdException;
 import com.moein.plantcare.repository.PlantRepository;
 
 public class PlantMongoRepository implements PlantRepository {
@@ -45,9 +47,18 @@ public class PlantMongoRepository implements PlantRepository {
 
 	@Override
 	public void save(Plant plant) {
-		plantCollection.insertOne(new Document().append("id", plant.getId()).append("name", plant.getName())
-				.append("location", plant.getLocation()).append("wateringIntervalDays", plant.getWateringIntervalDays())
-				.append("lastWateredDate", plant.getLastWateredDate().toString()));
+		try {
+			plantCollection.insertOne(new Document().append("id", plant.getId()).append("name", plant.getName())
+					.append("location", plant.getLocation())
+					.append("wateringIntervalDays", plant.getWateringIntervalDays())
+					.append("lastWateredDate", plant.getLastWateredDate().toString()));
+		} catch (MongoWriteException e) {
+			if (e.getError().getCode() == 11000) {
+				throw new DuplicatePlantIdException(e);
+			}
+
+			throw e;
+		}
 	}
 
 	@Override
