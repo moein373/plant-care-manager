@@ -5,6 +5,7 @@ import static org.awaitility.Awaitility.await;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -67,5 +68,38 @@ public class PlantControllerRaceConditionTest {
 		await().atMost(10, TimeUnit.SECONDS).until(() -> threads.stream().noneMatch(t -> t.isAlive()));
 
 		assertThat(plants).containsExactly(plant);
+	}
+
+	@Test
+	public void testDeletePlantConcurrent() {
+		List<Plant> plants = new ArrayList<>();
+
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		plants.add(plant);
+
+		when(plantRepository.findById(anyString())).thenAnswer(invocation -> {
+			synchronized (plants) {
+				return plants.stream().findFirst().orElse(null);
+			}
+		});
+
+		doAnswer(invocation -> {
+			synchronized (plants) {
+				plants.remove(plant);
+			}
+			return null;
+		}).when(plantRepository).delete(anyString());
+
+		List<Thread> threads = IntStream.range(0, 10)
+				.mapToObj(i -> new Thread(() -> plantController.deletePlant(plant))).peek(t -> t.start())
+				.collect(Collectors.toList());
+
+		await().atMost(10, TimeUnit.SECONDS).until(() -> threads.stream().noneMatch(t -> t.isAlive()));
+
+		assertThat(plants).isEmpty();
+
+		verify(plantRepository).delete("P001");
+		verify(plantView).plantRemoved(plant);
 	}
 }
