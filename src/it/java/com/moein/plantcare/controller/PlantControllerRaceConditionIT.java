@@ -17,7 +17,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.testcontainers.containers.MongoDBContainer;
 
-import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
@@ -69,13 +68,9 @@ public class PlantControllerRaceConditionIT {
 	public void testNewPlantConcurrent() {
 		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
 
-		List<Thread> threads = IntStream.range(0, 10).mapToObj(i -> new Thread(() -> {
-			try {
-				new PlantController(plantView, plantRepository).newPlant(plant);
-			} catch (MongoWriteException e) {
-				e.printStackTrace();
-			}
-		})).peek(t -> t.start()).collect(Collectors.toList());
+		List<Thread> threads = IntStream.range(0, 10)
+				.mapToObj(i -> new Thread(() -> new PlantController(plantView, plantRepository).newPlant(plant)))
+				.peek(t -> t.start()).collect(Collectors.toList());
 
 		await().atMost(10, TimeUnit.SECONDS).until(() -> threads.stream().noneMatch(t -> t.isAlive()));
 
