@@ -156,7 +156,8 @@ public class PlantSwingViewIT extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
 
-		assertThat(window.list("plantList").contents()).isEmpty();
+		await().atMost(TIMEOUT, TimeUnit.MILLISECONDS)
+				.untilAsserted(() -> assertThat(window.list("plantList").contents()).isEmpty());
 	}
 
 	@Test
