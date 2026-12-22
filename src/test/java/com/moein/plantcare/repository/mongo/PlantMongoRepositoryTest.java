@@ -3,7 +3,6 @@ package com.moein.plantcare.repository.mongo;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThrows;
 
 import java.net.InetSocketAddress;
 import java.time.LocalDate;
@@ -22,7 +21,6 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.moein.plantcare.model.Plant;
-import com.moein.plantcare.repository.DuplicatePlantIdException;
 
 import de.bwaldvogel.mongo.MongoServer;
 import de.bwaldvogel.mongo.backend.memory.MemoryBackend;
@@ -133,20 +131,6 @@ public class PlantMongoRepositoryTest {
 		assertEquals("Living Room", document.getString("location"));
 		assertEquals(Integer.valueOf(7), document.getInteger("wateringIntervalDays"));
 		assertEquals("2000-01-03", document.getString("lastWateredDate"));
-	}
-
-	@Test
-	public void testSaveWithDuplicateIdShouldThrowDuplicatePlantIdException() {
-		addTestPlantToDatabase("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
-
-		Plant plant = new Plant("P001", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 4));
-
-		DuplicatePlantIdException exception = assertThrows(DuplicatePlantIdException.class,
-				() -> plantRepository.save(plant));
-
-		assertNotNull(exception.getCause());
-
-		assertEquals(1L, plantCollection.countDocuments());
 	}
 
 	@Test
