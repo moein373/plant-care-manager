@@ -1,7 +1,7 @@
-
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
@@ -32,6 +32,8 @@ import com.moein.plantcare.model.Plant;
 
 @RunWith(GUITestRunner.class)
 public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
+
+	private static final int TIMEOUT = 5000;
 
 	private FrameFixture window;
 
@@ -187,7 +189,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		Plant plant2 = new Plant("P002", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 5));
 
-		GuiActionRunner.execute(() -> plantSwingView.showAllPlants(Arrays.asList(plant1, plant2)));
+		plantSwingView.showAllPlants(Arrays.asList(plant1, plant2));
 
 		String[] listContents = window.list("plantList").contents();
 
@@ -199,7 +201,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 	public void testShowErrorShouldShowTheMessageInTheErrorLabel() {
 		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
 
-		GuiActionRunner.execute(() -> plantSwingView.showError("error message", plant));
+		plantSwingView.showError("error message", plant);
 
 		assertThat(window.label("errorMessageLabel").text()).isEqualTo("error message: " + plant);
 	}
@@ -213,7 +215,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		GuiActionRunner.execute(() -> errorLabel.setText("previous error"));
 
-		GuiActionRunner.execute(() -> plantSwingView.plantAdded(plant));
+		plantSwingView.plantAdded(plant);
 
 		String[] listContents = window.list("plantList").contents();
 
@@ -240,8 +242,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 			errorLabel.setText("previous error");
 		});
 
-		GuiActionRunner.execute(() -> plantSwingView
-				.plantRemoved(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3))));
+		plantSwingView.plantRemoved(new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3)));
 
 		String[] listContents = window.list("plantList").contents();
 
@@ -261,7 +262,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
-		verify(plantController).newPlant(plantCaptor.capture());
+		verify(plantController, timeout(TIMEOUT)).newPlant(plantCaptor.capture());
 
 		Plant capturedPlant = plantCaptor.getValue();
 
@@ -290,7 +291,7 @@ public class PlantSwingViewTest extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
 
-		verify(plantController).deletePlant(plantCaptor.capture());
+		verify(plantController, timeout(TIMEOUT)).deletePlant(plantCaptor.capture());
 
 		assertThat(plantCaptor.getValue()).isSameAs(plant2);
 	}

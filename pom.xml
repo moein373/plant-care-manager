@@ -90,6 +90,13 @@
 			<version>4.6.1</version>
 		</dependency>
 
+		<dependency>
+			<groupId>org.awaitility</groupId>
+			<artifactId>awaitility</artifactId>
+			<version>4.0.2</version>
+			<scope>test</scope>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -292,6 +299,7 @@
 								<configuration>
 									<propertyName>jacoco.unit.argLine</propertyName>
 								</configuration>
+
 							</execution>
 
 							<execution>
@@ -338,6 +346,7 @@
 							</execution>
 
 						</executions>
+
 					</plugin>
 
 				</plugins>

@@ -1,8 +1,9 @@
-
 package com.moein.plantcare.view.swing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.swing.launcher.ApplicationLauncher.application;
+import static org.assertj.swing.timing.Pause.pause;
+import static org.assertj.swing.timing.Timeout.timeout;
 
 import java.util.regex.Pattern;
 
@@ -15,6 +16,7 @@ import org.assertj.swing.finder.WindowFinder;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.junit.runner.GUITestRunner;
 import org.assertj.swing.junit.testcase.AssertJSwingJUnitTestCase;
+import org.assertj.swing.timing.Condition;
 import org.bson.Document;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -27,6 +29,8 @@ import com.mongodb.client.model.Filters;
 
 @RunWith(GUITestRunner.class)
 public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
+
+	private static final long TIMEOUT = 5000;
 
 	private static final String DB_NAME = "plantcare-e2e-test";
 	private static final String COLLECTION_NAME = "plants-e2e";
@@ -73,6 +77,13 @@ public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
 				return "Plant Care Manager".equals(frame.getTitle()) && frame.isShowing();
 			}
 		}).using(robot());
+
+		pause(new Condition("Initial plants to be shown") {
+			@Override
+			public boolean test() {
+				return window.list("plantList").contents().length == 2;
+			}
+		}, timeout(TIMEOUT));
 	}
 
 	@Override
@@ -120,6 +131,13 @@ public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
+		pause(new Condition("New plant to be shown") {
+			@Override
+			public boolean test() {
+				return window.list("plantList").contents().length == 3;
+			}
+		}, timeout(TIMEOUT));
+
 		assertThat(window.list("plantList").contents()).hasSize(3)
 				.anySatisfy(e -> assertThat(e).contains("P003", "Aloe Vera", "Kitchen", "10 days", "2000-01-10"));
 	}
@@ -136,6 +154,13 @@ public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
 
 		window.button(JButtonMatcher.withText("Add")).click();
 
+		pause(new Condition("Error label to contain text") {
+			@Override
+			public boolean test() {
+				return !window.label("errorMessageLabel").text().trim().isEmpty();
+			}
+		}, timeout(TIMEOUT));
+
 		assertThat(window.label("errorMessageLabel").text()).contains("Already existing plant with id",
 				PLANT_FIXTURE_1_ID, PLANT_FIXTURE_1_NAME);
 	}
@@ -147,6 +172,13 @@ public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
 		window.list("plantList").selectItem(Pattern.compile(".*" + PLANT_FIXTURE_1_NAME + ".*"));
 
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		pause(new Condition("Selected plant to be removed") {
+			@Override
+			public boolean test() {
+				return window.list("plantList").contents().length == 1;
+			}
+		}, timeout(TIMEOUT));
 
 		assertThat(window.list("plantList").contents()).hasSize(1).noneMatch(e -> e.contains(PLANT_FIXTURE_1_NAME))
 				.anySatisfy(e -> assertThat(e).contains(PLANT_FIXTURE_2_ID, PLANT_FIXTURE_2_NAME));
@@ -164,6 +196,13 @@ public class PlantSwingAppE2E extends AssertJSwingJUnitTestCase {
 
 		// Attempt to delete the plant through the GUI.
 		window.button(JButtonMatcher.withText("Delete Selected")).click();
+
+		pause(new Condition("Error label to contain text") {
+			@Override
+			public boolean test() {
+				return !window.label("errorMessageLabel").text().trim().isEmpty();
+			}
+		}, timeout(TIMEOUT));
 
 		// Verify that the expected error is displayed.
 		assertThat(window.label("errorMessageLabel").text()).contains("No existing plant with id", PLANT_FIXTURE_1_ID,
