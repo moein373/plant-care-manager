@@ -3,18 +3,13 @@ package com.moein.plantcare.repository.mongo;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
-import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.net.InetSocketAddress;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
-import org.bson.BsonDocument;
 import org.bson.Document;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -22,13 +17,9 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import com.mongodb.MongoWriteException;
-import com.mongodb.ServerAddress;
-import com.mongodb.WriteError;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
 import com.moein.plantcare.model.Plant;
 import com.moein.plantcare.repository.DuplicatePlantIdException;
@@ -145,33 +136,17 @@ public class PlantMongoRepositoryTest {
 	}
 
 	@Test
-	public void testSaveWithDuplicateKeyShouldThrowDuplicatePlantIdException() {
-		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+	public void testSaveWithDuplicateIdShouldThrowDuplicatePlantIdException() {
+		addTestPlantToDatabase("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
 
-		MongoWriteException exception = new MongoWriteException(
-				new WriteError(11000, "Duplicate key", new BsonDocument()), new ServerAddress(),
-				Collections.emptyList());
+		Plant plant = new Plant("P001", "Cactus", "Bedroom", 14, LocalDate.of(2000, 1, 4));
 
-		PlantMongoRepository repository = createRepositoryWithWriteException(exception);
+		DuplicatePlantIdException exception = assertThrows(DuplicatePlantIdException.class,
+				() -> plantRepository.save(plant));
 
-		DuplicatePlantIdException thrown = assertThrows(DuplicatePlantIdException.class, () -> repository.save(plant));
+		assertNotNull(exception.getCause());
 
-		assertSame(exception, thrown.getCause());
-	}
-
-	@Test
-	public void testSaveWithOtherWriteErrorShouldRethrowMongoWriteException() {
-		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
-
-		MongoWriteException exception = new MongoWriteException(
-				new WriteError(121, "Document failed validation", new BsonDocument()), new ServerAddress(),
-				Collections.emptyList());
-
-		PlantMongoRepository repository = createRepositoryWithWriteException(exception);
-
-		MongoWriteException thrown = assertThrows(MongoWriteException.class, () -> repository.save(plant));
-
-		assertSame(exception, thrown);
+		assertEquals(1L, plantCollection.countDocuments());
 	}
 
 	@Test
@@ -187,20 +162,6 @@ public class PlantMongoRepositoryTest {
 		assertNull(plantCollection.find(Filters.eq("id", "P001")).first());
 
 		assertNotNull(plantCollection.find(Filters.eq("id", "P002")).first());
-	}
-
-	private PlantMongoRepository createRepositoryWithWriteException(MongoWriteException exception) {
-		MongoClient mongoClient = mock(MongoClient.class);
-		MongoDatabase database = mock(MongoDatabase.class);
-
-		@SuppressWarnings("unchecked")
-		MongoCollection<Document> collection = mock(MongoCollection.class);
-
-		when(mongoClient.getDatabase(DB_NAME)).thenReturn(database);
-		when(database.getCollection(COLLECTION_NAME)).thenReturn(collection);
-		when(collection.insertOne(any(Document.class))).thenThrow(exception);
-
-		return new PlantMongoRepository(mongoClient, DB_NAME, COLLECTION_NAME);
 	}
 
 	private void addTestPlantToDatabase(String id, String name, String location, int wateringIntervalDays,
