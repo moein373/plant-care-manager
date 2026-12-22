@@ -43,8 +43,8 @@ The tests are organized into three separate source folders:
 
 | Source folder | Test type | Number of tests |
 | --- | --- | ---: |
-| src/test/java | Unit | 57 |
-| src/it/java | Integration | 14 |
+| src/test/java | Unit | 59 |
+| src/it/java | Integration | 15 |
 | src/e2e/java | End-to-end | 5 |
 
 Unit tests are executed by Maven Surefire, while integration and
