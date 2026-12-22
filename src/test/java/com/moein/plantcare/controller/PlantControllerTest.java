@@ -1,6 +1,7 @@
 package com.moein.plantcare.controller;
 
 import static java.util.Arrays.asList;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.ignoreStubs;
 import static org.mockito.Mockito.inOrder;
@@ -21,6 +22,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import com.moein.plantcare.model.Plant;
+import com.moein.plantcare.repository.DuplicatePlantIdException;
 import com.moein.plantcare.repository.PlantRepository;
 import com.moein.plantcare.view.PlantView;
 
@@ -85,6 +87,21 @@ public class PlantControllerTest {
 		verify(plantView).showError(eq("Already existing plant with id P001"), same(existingPlant));
 
 		verifyNoMoreInteractions(ignoreStubs(plantRepository));
+	}
+
+	@Test
+	public void testNewPlantWhenSaveThrowsDuplicatePlantIdException() {
+		Plant plant = new Plant("P001", "Monstera", "Living Room", 7, LocalDate.of(2000, 1, 3));
+
+		when(plantRepository.findById("P001")).thenReturn(null);
+
+		doThrow(new DuplicatePlantIdException(new RuntimeException())).when(plantRepository).save(same(plant));
+
+		plantController.newPlant(plant);
+
+		verify(plantView).showError(eq("Already existing plant with id P001"), same(plant));
+
+		verifyNoMoreInteractions(plantView);
 	}
 
 	@Test
